@@ -33,7 +33,7 @@ sources:
     id: "https://arxiv.org/abs/2603.13178"
     type: "paper"
     location: "arXiv:2603.13178, March 2026"
-    relationship: "extends"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: "Formalizes the split-graph case and extends tlir(G) <= 2 to all finite bipartite graphs of arbitrary degree."
 
