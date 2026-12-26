@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Locally Irregular Total 2-Colorings (tlir(G) <= 2) for All Finite Bipartite and Split Graphs"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    establishing the Total Local Irregularity Conjecture tlir(G) <= 2 (Baudon, Bensmail, Przybylo,
+    and Wozniak, 2015) for all finite bipartite graphs of arbitrary degree and all finite split
+    graphs, using the exact totalDegree and IsLocallyIrregularTotalColoring definitions from
+    Google DeepMind's FormalConjectures (Arxiv/2603.13178/LocallyIrregularTotal.lean). Notably,
+    while Flaszczynska et al. (arXiv:2603.13178, March 2026) established tlir(G) <= 2 for cacti,
+    subcubic graphs, and split graphs, the bipartite branch extends tlir(G) <= 2 unconditionally
+    to all finite 2-colorable graphs without degree bounds.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C07"]
+
+sources:
+  - title: "Locally Irregular Total Colorings of Graphs"
+    authors:
+      - "Anna Flaszczynska"
+      - "Aleksandra Gorzkowska"
+      - "Igor Grzelec"
+      - "Alfred Onderko"
+      - "Mariusz Wozniak"
+    id: "https://arxiv.org/abs/2603.13178"
+    type: "paper"
+    location: "arXiv:2603.13178, March 2026"
+    relationship: "extends"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the split-graph case and extends tlir(G) <= 2 to all finite bipartite graphs of arbitrary degree."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of tlir_le_two_of_bipartite_or_split using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-neon"
+        - "gemini-4-carbon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Exhaustive CP-SAT falsification across small graph atlases and adversarial split/bipartite
+        families paired with Lean 4.37.1 + Mathlib v4.37.1 formalization, vacuity probes, and 100%
+        semantic mutation kill rate.
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Combined monochromatic-edge vertex-parity separation on bipartite graphs with degree-ranked clique/independent-set splitting on split graphs."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "Uses the exact totalDegree and IsLocallyIrregularTotalColoring definitions of FormalConjectures/Arxiv/2603.13178/LocallyIrregularTotal.lean."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via Clean-Room Sol entry audit, 100% mutation kill rate, and 3-kernel lake comparator."
+
+alignment:
+  namespace: ""
+  statements:
+    - source: "Total Local Irregularity Conjecture tlir(G) <= 2 for all finite bipartite and split graphs"
+      lean: "tlir_le_two_of_bipartite_or_split"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of a locally irregular total 2-coloring whenever G is 2-colorable or a split graph."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."

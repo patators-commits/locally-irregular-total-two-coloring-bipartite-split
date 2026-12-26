@@ -1,0 +1,32 @@
+{
+  "title": "Locally Irregular Total 2-Colorings (tlir(G) <= 2) for All Finite Bipartite and Split Graphs",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving the Total Local Irregularity Conjecture tlir(G) <= 2 for all finite bipartite graphs of arbitrary degree and all finite split graphs, using the exact definitions of Google DeepMind's FormalConjectures/Arxiv/2603.13178/LocallyIrregularTotal.lean and extending Flaszczynska et al. (arXiv:2603.13178).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "locally irregular total coloring",
+    "bipartite graphs",
+    "split graphs",
+    "graph coloring"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/locally-irregular-total-two-coloring-bipartite-split",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
